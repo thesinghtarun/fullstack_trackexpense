@@ -1,0 +1,18 @@
+{
+  "name": "trackexpensebackend",
+  "version": "1.0.0",
+  "description": "This is the backend for the trackexpense which will just store user information for better ux.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Singh Tarun",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "chalk": "^4.1.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "mongoose": "^9.1.5"
+  }
+}

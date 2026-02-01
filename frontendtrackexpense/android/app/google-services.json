@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "191359566814",
+    "project_id": "trackexpense-c02ae",
+    "storage_bucket": "trackexpense-c02ae.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:191359566814:android:18acd61317a47a5701534f",
+        "android_client_info": {
+          "package_name": "com.trackexpense.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "191359566814-nnanqnooqp06hp6a3c85fisunpqbrb94.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB58xG5bNh7ho6bqginy1ik9jNUwITdCps"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "191359566814-nnanqnooqp06hp6a3c85fisunpqbrb94.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "191359566814-aahhkf6ij3s6oteeur6ul3rvapfh5r14.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.frontendtrackexpense"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
