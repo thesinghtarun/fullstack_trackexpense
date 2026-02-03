@@ -11,6 +11,7 @@ app.use(cors())
 
 app.post('/signup',controller.signUp)
 app.post('/signin',controller.signIn)
+app.post('/update-user',controller.updateUser)
 
 
 mongoose.connect('mongodb://localhost:27017/trackexpense')

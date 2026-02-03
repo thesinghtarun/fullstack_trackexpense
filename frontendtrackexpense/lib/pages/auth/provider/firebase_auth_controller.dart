@@ -122,6 +122,40 @@ class FirebaseAuthController extends ChangeNotifier {
     }
   }
 
+  Future<void> updateUserDetails(
+    BuildContext context,
+    String phone,
+  ) async {
+    if (phone.isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("All fields are required")));
+      return;
+    }
+
+    try {
+      isLoading = true;
+      notifyListeners();
+
+      final msg = await Api.updateUser(userData!['user']['email'], phone);
+
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(msg)));
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.toString())));
+      }
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
+  }
+
   //handle email signout
   Future<void> signOut(BuildContext context) async {
     await auth.signOut();

@@ -48,4 +48,22 @@ class Api {
       return {};
     }
   }
+
+  static Future<String> updateUser(String email, String phone) async {
+    final url = Uri.parse('http://10.0.2.2:3000/update-user');
+
+    final response = await http.post(
+      url,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({'email': email, 'phone': phone}),
+    );
+
+    final body = jsonDecode(response.body);
+
+    if (response.statusCode == 200) {
+      return body['msg'];
+    } else {
+      throw body['msg'] ?? 'Something went wrong';
+    }
+  }
 }

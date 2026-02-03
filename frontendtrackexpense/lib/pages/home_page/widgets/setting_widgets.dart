@@ -17,11 +17,11 @@ class SettingsItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: isDanger ? Colors.red : Colors.black),
+      leading: Icon(icon, color: isDanger ? Colors.red : Colors.white),
       title: Text(
         title,
         style: TextStyle(
-          color: isDanger ? Colors.red : Colors.black,
+          color: isDanger ? Colors.red : Colors.white,
           fontWeight: FontWeight.w500,
         ),
       ),

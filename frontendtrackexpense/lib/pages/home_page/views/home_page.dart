@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:frontendtrackexpense/const/app_color.dart';
@@ -90,7 +92,13 @@ class _HomePageState extends State<HomePage> {
                 Consumer<FirebaseAuthController>(
                   builder: (context, provider, child) {
                     return InkWell(
-                      onTap: () => openSettingsDialog(context, provider),
+                      onTap: () => openSettingsDialog(
+                        context,
+                        provider,
+                        primaryColor,
+                        secondaryColor,
+                        tertiaryColor,
+                      ),
                       child: Icon(CupertinoIcons.settings),
                     );
                   },
@@ -331,87 +339,134 @@ class _HomePageState extends State<HomePage> {
   void openSettingsDialog(
     BuildContext context,
     FirebaseAuthController provider,
+    final primaryColor,
+    final secondaryColor,
+    final tertiaryColor,
   ) {
     showGeneralDialog(
       context: context,
       barrierDismissible: true,
       barrierLabel: "Settings",
       transitionDuration: const Duration(milliseconds: 300),
-      pageBuilder: (_, __, ___) {
-        return Align(
-          alignment: Alignment.centerRight,
-          child: Material(
-            color: Colors.white,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(16),
-              bottomLeft: Radius.circular(16),
+      pageBuilder: (_, _, _) {
+        return Stack(
+          children: [
+            GestureDetector(
+              onTap: () => Navigator.pop(context),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                child: Container(color: Colors.black.withOpacity(0.2)),
+              ),
             ),
-            child: SizedBox(
-              width: MediaQuery.of(context).size.width * 0.75,
-              height: double.infinity,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 40),
-                  const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text(
-                      "Settings",
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: Material(
+                elevation: 2,
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [primaryColor, secondaryColor, tertiaryColor],
+                    ),
+                    borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(16),
+                      bottomLeft: Radius.circular(16),
                     ),
                   ),
 
-                  SettingsItem(
-                    icon: Icons.privacy_tip_outlined,
-                    title: "Privacy Policy",
-                    onTap: () {
-                      Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => PrivacyPolicyPage()),
-                      );
-                    },
+                  child: SizedBox(
+                    width: MediaQuery.of(context).size.width * 0.75,
+                    height: double.infinity,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 40),
+                        Padding(
+                          padding: EdgeInsets.all(16),
+                          child: Text(
+                            "Settings",
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: tertiaryColor,
+                            ),
+                          ),
+                        ),
+
+                        SettingsItem(
+                          icon: Icons.privacy_tip_outlined,
+                          title: "Privacy Policy",
+                          onTap: () {
+                            Navigator.pop(context);
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => PrivacyPolicyPage(),
+                              ),
+                            );
+                          },
+                        ),
+
+                        SettingsItem(
+                          icon: CupertinoIcons.question_circle,
+                          title: "FAQs",
+                          onTap: () {
+                            Navigator.pop(context);
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => FaqPage()),
+                            );
+                          },
+                        ),
+
+                        const Spacer(),
+                        SettingsItem(
+                          icon: CupertinoIcons.profile_circled,
+                          title: "Profile",
+                          onTap: () {
+                            Navigator.pop(context);
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => ProfilePage()),
+                            );
+                          },
+                        ),
+
+                        SettingsItem(
+                          icon: Icons.logout,
+                          title: "Sign Out",
+                          isDanger: true,
+                          onTap: () {
+                            Navigator.pop(context);
+                            provider.signOut(context);
+                          },
+                        ),
+
+                        const SizedBox(height: 20),
+                      ],
+                    ),
                   ),
-
-                  SettingsItem(
-                    icon: Icons.help_outline,
-                    title: "FAQs",
-                    onTap: () {
-                      Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => FaqPage()),
-                      );
-                    },
-                  ),
-
-                  const Spacer(),
-
-                  SettingsItem(
-                    icon: Icons.logout,
-                    title: "Sign Out",
-                    isDanger: true,
-                    onTap: () {
-                      Navigator.pop(context);
-                      provider.signOut(context);
-                    },
-                  ),
-
-                  const SizedBox(height: 20),
-                ],
+                ),
               ),
             ),
-          ),
+          ],
         );
       },
       transitionBuilder: (_, animation, _, child) {
-        final tween = Tween(begin: const Offset(1, 0), end: Offset.zero);
-        return SlideTransition(
-          position: tween.animate(animation),
-          child: child,
+        final slideTween = Tween(begin: const Offset(1, 0), end: Offset.zero)
+            .animate(
+              CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+            );
+
+        final fadeTween = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeIn,
+        );
+
+        return FadeTransition(
+          opacity: fadeTween,
+          child: SlideTransition(position: slideTween, child: child),
         );
       },
     );
